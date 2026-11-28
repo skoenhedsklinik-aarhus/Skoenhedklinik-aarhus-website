@@ -14,7 +14,7 @@ interface TeamMember {
 }
 
 const TEAM_PHOTO_MAP: Record<string, string> = {
-  "Aliaa Jamil": "/images/team/aliaa-uniform.webp",
+  "Aliaa Jamil": "/images/team/aliaa-portraet.webp",
   Maahi: "/images/team/maahi.webp",
   "Lise Lindhal": "/images/team-lise.avif",
   "Lise Lindahl": "/images/team-lise.avif",

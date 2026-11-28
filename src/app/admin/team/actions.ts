@@ -28,6 +28,7 @@ export async function createTeamMember(data: any) {
 
   revalidatePath("/admin/team");
   revalidatePath("/om-os");
+  revalidatePath("/");
   return { success: true };
 }
 
@@ -55,6 +56,7 @@ export async function updateTeamMember(id: string, data: any) {
 
   revalidatePath("/admin/team");
   revalidatePath("/om-os");
+  revalidatePath("/");
   return { success: true };
 }
 
@@ -72,5 +74,6 @@ export async function deleteTeamMember(id: string) {
 
   revalidatePath("/admin/team");
   revalidatePath("/om-os");
+  revalidatePath("/");
   return { success: true };
 }

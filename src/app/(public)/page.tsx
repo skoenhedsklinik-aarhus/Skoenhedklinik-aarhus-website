@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Team, services and prices come from Supabase. Without this the fetches stay
+// in the Vercel Data Cache forever, and DB edits never reach the homepage.
+export const revalidate = 300;
+
 export default async function Home() {
   const [services, teamMembers, googleReviews] = await Promise.all([
     getServices(),

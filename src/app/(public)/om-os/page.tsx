@@ -43,7 +43,7 @@ const PROFILES = [
   {
     name: "Aliaa Jamil",
     role: "Ejer & kosmetiker",
-    photo: "/images/team/aliaa-uniform.webp",
+    photo: "/images/team/aliaa-portraet.webp",
     bio: [
       "Jeg hedder Aliaa Jamil, og jeg er kvinden bag Skønhedsklinik Aarhus.",
       "Jeg kommer oprindeligt fra Irak, hvor jeg læste på universitetet, inden jeg kom til Danmark i 2003. Her har jeg skabt mit liv og fundet min faglige passion. Jeg er også mor til en søn, som betyder utrolig meget for mig.",
