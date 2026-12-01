@@ -15,10 +15,10 @@ interface TeamMember {
 
 const TEAM_PHOTO_MAP: Record<string, string> = {
   "Aliaa Jamil": "/images/team/aliaa-portraet.webp",
-  Maahi: "/images/team/maahi.webp",
+  Maahi: "/images/team/maahi-portraet.webp",
   "Lise Lindhal": "/images/team-lise.avif",
   "Lise Lindahl": "/images/team-lise.avif",
-  "Louise Simonsen": "/images/team-louise.avif",
+  "Louise Simonsen": "/images/team/louise-portraet.webp",
 };
 
 function getTeamPhoto(member: TeamMember): string {
@@ -67,6 +67,9 @@ function TeamPortrait({
           className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
         />
       </div>
+      {member.short_bio && (
+        <p className="mt-5 text-center text-sm leading-relaxed text-textBody">{member.short_bio}</p>
+      )}
     </motion.figure>
   );
 }
@@ -80,9 +83,8 @@ export function TeamSection({
 }: TeamSectionProps) {
   if (!teamMembers || teamMembers.length === 0) return null;
 
-  // Owner (display_order 1) anchors the centre; the rest flank it. The first
-  // half of the others go to the right, the rest to the left, so three people
-  // keep the original trio and four become owner + one left + two right.
+  // Owner (display_order 1) sits second on desktop with the others around
+  // her, all on one line. On mobile she comes first.
   const owner = teamMembers[0];
   const sides = teamMembers.slice(1);
   const rightCount = Math.ceil(sides.length / 2);
@@ -92,13 +94,6 @@ export function TeamSection({
   const gridCols = isQuartet
     ? "sm:grid-cols-2 lg:grid-cols-4 max-w-6xl"
     : "sm:grid-cols-3 max-w-5xl";
-  const ownerOffset = showCta
-    ? isQuartet
-      ? "lg:mt-24"
-      : "sm:mt-16 lg:mt-24"
-    : isQuartet
-      ? "lg:mt-10"
-      : "sm:mt-10";
 
   return (
     <section className="relative py-24 lg:py-32 overflow-hidden bg-gradient-to-b from-[#E6CDB3] via-[#F0E4D5] to-cream">
@@ -118,49 +113,34 @@ export function TeamSection({
           <p className="text-textBody text-base md:text-lg leading-relaxed">{intro}</p>
         </motion.div>
 
-        {/* Staggered trio — owner centred & lower, others flanking */}
         <div className={`mt-16 lg:mt-20 grid grid-cols-1 ${gridCols} gap-12 sm:gap-6 lg:gap-10 items-start mx-auto`}>
           {leftMembers.map((m) => (
             <TeamPortrait key={m.id} member={m} />
           ))}
 
           {owner && (
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className={`flex flex-col items-center ${ownerOffset}`}
-            >
-              {showCta && (
-                <Link
-                  href="/om-os"
-                  className="mb-8 inline-flex items-center gap-2 rounded-full border border-cognac/40 bg-cream/40 px-9 py-3 text-sm font-medium tracking-wide text-textPrimary backdrop-blur-sm transition-colors hover:border-cognac hover:bg-cognac hover:text-white"
-                >
-                  Læs mere
-                </Link>
-              )}
-              <div className="text-center mb-5">
-                <p className="font-heading text-xl lg:text-2xl text-textPrimary font-light">
-                  {owner.name}
-                </p>
-                <p className="eyebrow text-cognac text-[10px] mt-1.5">{owner.role}</p>
-              </div>
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-cognac/10">
-                <Image
-                  src={getTeamPhoto(owner)}
-                  alt={`${owner.name} — ${owner.role}`}
-                  fill
-                  className="object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </div>
-            </motion.div>
+            <TeamPortrait
+              member={owner}
+              delay={0.1}
+              className={isQuartet ? "order-first lg:order-none" : "order-first sm:order-none"}
+            />
           )}
 
           {rightMembers.map((m, i) => (
             <TeamPortrait key={m.id} member={m} delay={0.2 + i * 0.1} />
           ))}
         </div>
+
+        {showCta && (
+          <div className="mt-14 text-center">
+            <Link
+              href="/om-os"
+              className="inline-flex items-center gap-2 rounded-full border border-cognac/40 bg-cream/40 px-9 py-3 text-sm font-medium tracking-wide text-textPrimary backdrop-blur-sm transition-colors hover:border-cognac hover:bg-cognac hover:text-white"
+            >
+              Læs mere om os
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

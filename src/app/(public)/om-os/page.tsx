@@ -59,7 +59,7 @@ const PROFILES = [
   {
     name: "Maahi",
     role: "Kosmetolog",
-    photo: "/images/team/maahi-2.webp",
+    photo: "/images/team/maahi-portraet-2.webp",
     bio: [
       "Fra december bliver Maahi en del af vores team som kosmetolog, og vi glæder os til at byde hende velkommen.",
       "Maahi kommer oprindeligt fra Shiraz i Iran. Hendes lægefaglige rejse begyndte i 2009 på Shiraz University of Medical Sciences, hvor hun blev færdiguddannet som læge i 2016. Siden har hun arbejdet med almen medicin, familielægearbejde og æstetisk medicin. Gennem sit arbejde har hun opbygget erfaring med blandt andet Botox, fillers, tatoveringsfjernelse med laser, microneedling, fraktioneret CO2-laser og forskellige former for ansigtsforyngelse.",
@@ -72,7 +72,7 @@ const PROFILES = [
   {
     name: "Louise Simonsen",
     role: "Udd. sygeplejerske",
-    photo: "/images/team-louise.avif",
+    photo: "/images/team/louise-portraet.webp",
     bio: [
       "Louise Simonsen er uddannet sygeplejerske i 2004 og har mange års erfaring som både konsultationssygeplejerske og behandler inden for laserhårfjerning og andre kosmetiske behandlinger. Siden 2017 har hun arbejdet specialiseret med laser, hudvurdering og rådgivning, og hun er certificeret til laserhårfjerning samt fuldt registreret i Styrelsen for Patientsikkerhed.",
       "Hos Skønhedsklinik Aarhus står Louise for de lovpligtige konsultationer. Her vurderer hun hudtype og hårtype og sikrer, at hver eneste kunde får en tryg, grundig og professionelt tilpasset behandling. Louise er rolig, omhyggelig og utrolig erfaren – og derfor føler kunder sig altid i gode hænder hos hende.",

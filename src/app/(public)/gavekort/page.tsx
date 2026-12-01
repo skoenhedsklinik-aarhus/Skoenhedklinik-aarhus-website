@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { FinalCTA } from "@/components/shared/FinalCTA";
 import { MapPin, Phone } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -6,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const metadata: Metadata = {
   title: "Gavekort — Skønhedsklinik Aarhus",
   description:
-    "Giv gaven af velvære og selvforkælelse. Køb et gavekort til Skønhedsklinik Aarhus i klinikken eller over telefonen. Gyldigt i 3 år. Kan bruges til alle behandlinger.",
+    "Giv en julegave med tid til forkælelse. Vælg en gavepakke med behandling og NEOSTRATA-produkt, eller et gavekort på et valgfrit beløb. Køb i klinikken eller over telefonen.",
   alternates: { canonical: "/gavekort" },
   openGraph: {
     title: "Gavekort — Skønhedsklinik Aarhus",
@@ -16,18 +17,74 @@ export const metadata: Metadata = {
   },
 };
 
+const GIFT_PACKAGES = [
+  {
+    title: "Lash Lift med farve + NEOSTRATA-produkt",
+    price: "800 kr.",
+    image: "/images/gavekort/gavepakke-lash-lift.webp",
+    text: "De naturlige vipper løftes og farves, så de får et mere buet og markeret look. Gavepakken indeholder også et hudplejeprodukt fra NEOSTRATA til brug derhjemme.",
+  },
+  {
+    title: "Tandblegning + NEOSTRATA-produkt",
+    price: "1.000 kr.",
+    image: "/images/gavekort/gavepakke-tandblegning.webp",
+    text: "En julegave til den, der ønsker et lysere smil. Gavepakken indeholder én tandblegning og et hudplejeprodukt fra NEOSTRATA.",
+    note: "Vigtigt inden tandblegning: Behandlingen forudsætter sunde tænder og sundt tandkød uden irritation eller ømhed. Hvis modtageren har følsomme tænder, tendens til isninger eller blødende tandkød, anbefaler vi, at de taler med deres tandlæge, inden de booker behandlingen.",
+  },
+  {
+    title: "Firm & Smooth ansigtsbehandling + NEOSTRATA-produkt",
+    price: "1.200 kr.",
+    image: "/images/gavekort/gavepakke-firm-smooth.webp",
+    text: "En plejende ansigtsbehandling med fokus på at give huden et glattere og friskere udtryk. Gavepakken indeholder også et hudplejeprodukt fra NEOSTRATA, så modtageren kan fortsætte plejen derhjemme.",
+  },
+];
+
 export default function GiftCardPage() {
   return (
     <main className="flex flex-col min-h-screen bg-cream">
       {/* Hero */}
-      <section className="pt-20 pb-10 text-center px-4">
+      <section className="pt-20 pb-12 text-center px-4">
         <div className="container mx-auto max-w-3xl">
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-textPrimary mb-4">
-            Gavekort
+            Gavekort til SK Aarhus
           </h1>
-          <p className="text-lg text-textBody">
-            Giv gaven af velvære og selvforkælelse til en du holder af.
+          <p className="text-lg text-textBody mb-8">
+            Giv en julegave med tid til forkælelse. Vælg en af vores tre gavepakker med en behandling og et hudplejeprodukt fra NEOSTRATA, eller giv et gavekort på et valgfrit beløb, så modtageren selv kan vælge sin behandling.
           </p>
+          {/* Peger på købsboksen, indtil Geckos gavekortshop er klar */}
+          <a
+            href="#koeb"
+            className="inline-flex items-center justify-center rounded-full bg-cognac px-9 py-3 text-white font-medium hover:opacity-90 transition-opacity"
+          >
+            Køb gavekort
+          </a>
+        </div>
+      </section>
+
+      {/* Gavepakker */}
+      <section className="container mx-auto max-w-6xl px-4 pb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <h2 className="font-heading text-3xl md:text-4xl text-textPrimary mb-3">Julens gavepakker</h2>
+          <p className="text-textBody">
+            Vi anbefaler, at du køber gavepakker med et NEOSTRATA-produkt hos os i klinikken. Så kan vi hjælpe dig med at vælge et produkt, der passer til modtagerens hud, og du får både gavekortet og produktet med hjem.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {GIFT_PACKAGES.map((pkg) => (
+            <article key={pkg.title} className="bg-white rounded-xl overflow-hidden shadow-sm border border-sand flex flex-col">
+              <div className="relative aspect-[4/3]">
+                <Image src={pkg.image} alt={pkg.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+              </div>
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="font-heading text-xl text-textPrimary mb-1">{pkg.title}</h3>
+                <p className="font-heading text-2xl text-cognac mb-4">{pkg.price}</p>
+                <p className="text-textBody text-sm leading-relaxed">{pkg.text}</p>
+                {pkg.note && (
+                  <p className="mt-4 rounded-lg bg-cream p-4 text-xs leading-relaxed text-textBody">{pkg.note}</p>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -39,25 +96,20 @@ export default function GiftCardPage() {
           betaling. Så erstattes dette kort af Geckos gavekortshop.
         */}
         <div className="w-full lg:w-2/3">
-          <div className="bg-white rounded-xl p-8 md:p-10 shadow-sm border border-sand">
-            <h2 className="font-heading text-2xl md:text-3xl text-textPrimary mb-3">
-              Sådan køber du et gavekort
-            </h2>
-            <p className="text-textBody mb-8">
-              Gavekort købes i klinikken eller over telefonen. Vælg et beløb, så klarer vi resten.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-              {["500 kr.", "1.000 kr.", "1.500 kr."].map((amount) => (
-                <div
-                  key={amount}
-                  className="rounded-xl border border-sand bg-cream px-4 py-6 text-center"
-                >
-                  <span className="block text-xs uppercase tracking-wide text-textMuted mb-1">Gavekort</span>
-                  <span className="font-heading text-2xl text-textPrimary">{amount}</span>
-                </div>
-              ))}
+          <div id="koeb" className="scroll-mt-28 bg-white rounded-xl overflow-hidden shadow-sm border border-sand">
+            <div className="relative aspect-[16/7]">
+              <Image src="/images/gavekort/gavekort-valgfrit.webp" alt="Gavekort til SK Aarhus" fill sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
             </div>
+            <div className="p-8 md:p-10">
+            <h2 className="font-heading text-2xl md:text-3xl text-textPrimary mb-3">
+              Gavekort på et valgfrit beløb
+            </h2>
+            <p className="text-textBody mb-4">
+              Vil du lade modtageren vælge selv? Du vælger beløbet, og modtageren vælger den behandling, der passer bedst til dem.
+            </p>
+            <p className="text-textBody mb-8">
+              Gavekort og gavepakker købes i klinikken eller over telefonen.
+            </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -71,6 +123,7 @@ export default function GiftCardPage() {
                 <MapPin className="w-4 h-4 text-cognac shrink-0" />
                 Åboulevarden 39, 5. sal th., 8000 Aarhus C
               </div>
+            </div>
             </div>
           </div>
         </div>
