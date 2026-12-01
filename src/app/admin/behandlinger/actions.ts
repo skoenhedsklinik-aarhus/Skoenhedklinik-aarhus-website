@@ -59,6 +59,7 @@ export async function createService(data: any) {
   revalidatePath("/behandlinger");
   revalidatePath("/behandlinger/[slug]", "page");
   revalidatePath("/lp/[slug]", "page");
+  revalidatePath("/book");
   revalidatePath(`/behandlinger/${data.slug}`);
   return { success: true };
 }
@@ -99,6 +100,7 @@ export async function updateService(id: string, data: any) {
   revalidatePath("/behandlinger");
   revalidatePath("/behandlinger/[slug]", "page");
   revalidatePath("/lp/[slug]", "page");
+  revalidatePath("/book");
   revalidatePath(`/behandlinger/${data.slug}`);
   return { success: true };
 }
@@ -119,5 +121,6 @@ export async function deleteService(id: string) {
   revalidatePath("/behandlinger");
   revalidatePath("/behandlinger/[slug]", "page");
   revalidatePath("/lp/[slug]", "page");
+  revalidatePath("/book");
   return { success: true };
 }

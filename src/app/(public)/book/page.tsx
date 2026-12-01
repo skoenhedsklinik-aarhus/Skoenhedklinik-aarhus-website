@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     "Book din tid hos Skønhedsklinik Aarhus. Vælg behandling, dato og tidspunkt direkte online — nemt og hurtigt.",
 };
 
+// Gecko-ID'erne kommer fra databasen. Uden revalidate blev siden bygget én
+// gang, og et nyt ID i admin nåede først ud ved næste deploy.
+export const revalidate = 300;
+
 export default async function BookPage() {
   // Map active services by slug so the embed can resolve ?service=<slug> from
   // deep links (e.g. /book?service=laser-haarfjerning) to a Gecko service id.
