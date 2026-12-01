@@ -20,6 +20,7 @@ const CATEGORIES = [
   { id: "tand", label: "Tandblegning" },
   { id: "threading", label: "Threading" },
   { id: "tatovering", label: "Tattoo-fjernelse" },
+  { id: "spraytan", label: "Spraytan" },
 ];
 
 interface ServicesClientProps {

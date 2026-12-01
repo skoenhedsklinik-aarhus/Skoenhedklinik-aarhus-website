@@ -128,7 +128,7 @@ export function Header() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              {["Priser", "Om os", "Kontakt"].map((label) => (
+              {["Priser", "Gavekort", "Om os", "Kontakt"].map((label) => (
                 <Link
                   key={label}
                   href={`/${label.toLowerCase().replace(" ", "-").replace("ø", "o")}`}
@@ -210,6 +210,7 @@ export function Header() {
                       {[
                         { label: "Behandlinger", href: "/behandlinger" },
                         { label: "Priser", href: "/priser" },
+                        { label: "Gavekort", href: "/gavekort" },
                         { label: "Om os", href: "/om-os" },
                         { label: "Kontakt", href: "/kontakt" },
                       ].map((item) => (
