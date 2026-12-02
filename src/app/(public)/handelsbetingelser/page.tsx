@@ -86,7 +86,7 @@ export default function TermsPage() {
 
           <h2>4. Gavekort</h2>
           <p>
-            Gavekort er gyldige i 3 år fra udstedelsesdatoen. Gavekort kan indløses til alle behandlinger og produkter i klinikken. Gavekort kan refunderes til kontanter mod et gebyr i gyldighedsperioden samt op til 1 år efter udløb.
+            Gavekort er gyldige i 1 år fra købsdatoen. Gavekort kan indløses til alle behandlinger og produkter i klinikken. Gavekort kan refunderes til kontanter mod et gebyr i gyldighedsperioden samt op til 1 år efter udløb.
           </p>
 
           <h2>5. Reklamation og klager</h2>

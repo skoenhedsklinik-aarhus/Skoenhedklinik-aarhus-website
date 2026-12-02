@@ -22,6 +22,12 @@
 export const GECKO_IC_CODE =
   process.env.NEXT_PUBLIC_GECKO_IC_CODE || "95d7b838a52db572fe9af5df694760c8b12312";
 
+/**
+ * Indsætningskode til Geckos gavekortshop. Sendt af Gecko 2. december 2026.
+ * Samme konto (12312) som bookingen, bare en anden visning.
+ */
+export const GECKO_GIFTCARD_IC_CODE = "1d97d2a20b9184f20311186b45b17fb1b12312";
+
 /** Klinikkens Gecko-domæne. */
 export const GECKO_ORIGIN = "https://skoenhedsklinikaarhus.app5.geckobooking.dk";
 
@@ -33,6 +39,18 @@ export function isGeckoOrigin(origin: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Gecko melder sin indholdshøjde som et tal eller som `{ geckoSetHeight }`. */
+export function heightFromMessage(data: unknown): number | null {
+  const raw =
+    data && typeof data === "object" && "geckoSetHeight" in data
+      ? (data as { geckoSetHeight: unknown }).geckoSetHeight
+      : data;
+  const height = typeof raw === "string" ? Number(raw) : raw;
+  return typeof height === "number" && Number.isFinite(height) && height > 100
+    ? Math.ceil(height)
+    : null;
 }
 
 /** Kun hele tal. Alt andet ignoreres, så en forkert værdi aldrig når Gecko. */
@@ -68,6 +86,15 @@ export function buildBookingUrl(
   const calendar = calendarIds(calendarId);
   if (calendar) url.searchParams.set("kal", calendar);
 
+  return url.toString();
+}
+
+/** Geckos gavekortshop. `embedded` virker som i `buildBookingUrl`. */
+export function buildGiftCardUrl({ embedded = true }: { embedded?: boolean } = {}): string {
+  const url = new URL("/site/index.php", GECKO_ORIGIN);
+  url.searchParams.set("icCode", GECKO_GIFTCARD_IC_CODE);
+  if (embedded) url.searchParams.set("id", "12312");
+  else url.searchParams.set("dTpl", "1");
   return url.toString();
 }
 

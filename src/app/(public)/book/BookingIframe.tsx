@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ExternalLink, Check } from "lucide-react";
-import { buildBookingUrl, isGeckoOrigin, type BookableService } from "@/lib/booking";
+import {
+  buildBookingUrl,
+  heightFromMessage,
+  isGeckoOrigin,
+  type BookableService,
+} from "@/lib/booking";
 import { trackConversion } from "@/lib/pixel";
 
 /** How long the picked treatment is remembered for the /tak conversion. */
@@ -11,18 +16,6 @@ const BOOKING_COOKIE_MAX_AGE = 60 * 60 * 6; // 6 hours
 
 /** Højde indtil Gecko har meldt sin første højde. */
 const FALLBACK_HEIGHT = 970;
-
-/** Gecko melder højden som et tal eller som `{ geckoSetHeight }`. */
-function heightFromMessage(data: unknown): number | null {
-  const raw =
-    data && typeof data === "object" && "geckoSetHeight" in data
-      ? (data as { geckoSetHeight: unknown }).geckoSetHeight
-      : data;
-  const height = typeof raw === "string" ? Number(raw) : raw;
-  return typeof height === "number" && Number.isFinite(height) && height > 100
-    ? Math.ceil(height)
-    : null;
-}
 
 export function BookingIframe({
   serviceMap,

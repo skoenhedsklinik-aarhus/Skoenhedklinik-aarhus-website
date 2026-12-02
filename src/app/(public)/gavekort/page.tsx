@@ -3,11 +3,12 @@ import Image from "next/image";
 import { FinalCTA } from "@/components/shared/FinalCTA";
 import { MapPin, Phone } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { GiftCardShop } from "./GiftCardShop";
 
 export const metadata: Metadata = {
   title: "Gavekort — Skønhedsklinik Aarhus",
   description:
-    "Giv en julegave med tid til forkælelse. Vælg en gavepakke med behandling og NEOSTRATA-produkt, eller et gavekort på et valgfrit beløb. Køb i klinikken eller over telefonen.",
+    "Giv en julegave med tid til forkælelse. Vælg en gavepakke med behandling og NEOSTRATA-produkt, eller et gavekort på et valgfrit beløb. Køb online eller i klinikken.",
   alternates: { canonical: "/gavekort" },
   openGraph: {
     title: "Gavekort — Skønhedsklinik Aarhus",
@@ -51,7 +52,6 @@ export default function GiftCardPage() {
           <p className="text-lg text-textBody mb-8">
             Giv en julegave med tid til forkælelse. Vælg en af vores tre gavepakker med en behandling og et hudplejeprodukt fra NEOSTRATA, eller giv et gavekort på et valgfrit beløb, så modtageren selv kan vælge sin behandling.
           </p>
-          {/* Peger på købsboksen, indtil Geckos gavekortshop er klar */}
           <a
             href="#koeb"
             className="inline-flex items-center justify-center rounded-full bg-cognac px-9 py-3 text-white font-medium hover:opacity-90 transition-opacity"
@@ -90,11 +90,7 @@ export default function GiftCardPage() {
 
       <div className="container mx-auto max-w-6xl px-4 pb-20 flex flex-col lg:flex-row gap-12 lg:gap-8">
         
-        {/* Left Col: Sådan køber du */}
-        {/*
-          Online køb kommer tilbage, når klinikken har Geckos modul til online
-          betaling. Så erstattes dette kort af Geckos gavekortshop.
-        */}
+        {/* Left Col: Geckos gavekortshop */}
         <div className="w-full lg:w-2/3">
           <div id="koeb" className="scroll-mt-28 bg-white rounded-xl overflow-hidden shadow-sm border border-sand">
             <div className="relative aspect-[16/7]">
@@ -107,8 +103,14 @@ export default function GiftCardPage() {
             <p className="text-textBody mb-4">
               Vil du lade modtageren vælge selv? Du vælger beløbet, og modtageren vælger den behandling, der passer bedst til dem.
             </p>
-            <p className="text-textBody mb-8">
-              Gavekort og gavepakker købes i klinikken eller over telefonen.
+            <p className="text-textBody mb-6">
+              Vælg beløb, betal online, og gavekortet sendes på mail med det samme.
+            </p>
+
+            <GiftCardShop />
+
+            <p className="text-textBody mt-10 mb-4">
+              Gavepakker med NEOSTRATA-produkt købes i klinikken eller over telefonen.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -138,7 +140,7 @@ export default function GiftCardPage() {
                   Hvor længe er gavekortet gyldigt?
                 </AccordionTrigger>
                 <AccordionContent className="text-textBody text-sm leading-relaxed pb-4">
-                  Gavekort udstedt af Skønhedsklinik Aarhus er gyldige i 3 år fra udstedelsesdatoen i henhold til gældende lovgivning.
+                  Gavekort er gyldige i 1 år fra købsdatoen.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-1" className="border-sand">
